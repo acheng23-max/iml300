@@ -1,64 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Cage</title>
   <link rel="stylesheet" href="style.css">
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="script.js" defer></script>
 </head>
 
-<body class="dark">
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="street.html">Street</a>
-    <a href="choice.html">Choice</a>
-    <a href="cage.html">Cage</a>
-    <a href="care.html">Care</a>
-  </nav>
-    
+<body class="dark" data-scene="cage">
+
+  <header>
+    <a class="logo" href="index.html">A Life Without a Choice</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="street.html">Explore</a>
+      <a href="choice.html">Choose</a>
+      <a href="cage.html">Cage</a>
+      <a href="care.html">Care</a>
+    </nav>
+  </header>
+
   <main>
-      
-    <p class="chapter">CHAPTER 03</p>
-    <h1>The Cage</h1>
-      
-    <p>
-      Everything happened so quickly.
-      Now I am somewhere I don't recognize.
-    </p>
-      
-    <div class="cage-scene">
-        
-      <img
-        src="https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F408.svg"
-        alt="A cat inside a cage">
-        
-      <div class="bars"></div>
+    <section class="page-intro">
+      <p class="kicker">CHAPTER 03 / NO WAY OUT</p>
+      <h1>The Cage</h1>
+      <p>Everything happened so quickly. This place is not mine.</p>
+    </section>
+
+    <div class="artboard">
+      <canvas id="art"></canvas>
+      <span class="cage-overlay">why can't I go?...</span>
     </div>
+    
+    <section class="note">
+      <p id="cage-text">I don't know this place.</p>
       
-    <div class="story-box dark-box">
-      <p id="cage-text">
-        Where am I? Why can't I leave?
-      </p>
-    </div>
-      
-    <button class="button" id="escape-button">
-      Try to Escape
-    </button>
-      
-    <a class="button hidden" id="cage-next" href="care.html">
-      Continue →
-    </a>
-      
-    <p class="small-text">
-      You can always use the navigation menu to leave this scene.
+      <div>
+        <button class="button" id="escape">
+          Try to escape →
+        </button>
+        
+        <a class="button hidden" id="cage-next" href="care.html">
+          Continue →
+        </a>
+      </div>
+    </section>
+    
+    <p class="escape-msg">
+      You can always leave the story through the menu.
     </p>
   </main>
-    
-  <footer>
-    My silence was never consent.
-  </footer>
+  
+  <footer>My silence was never consent.</footer>
+  
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+  <script src="art.js"></script>
 </body>
 </html>

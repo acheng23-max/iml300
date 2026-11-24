@@ -1,112 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Care Is a Choice</title>
   <link rel="stylesheet" href="style.css">
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="script.js" defer></script>
 </head>
 
-<body>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="street.html">Street</a>
-    <a href="choice.html">Choice</a>
-    <a href="cage.html">Cage</a>
-    <a href="care.html">Care</a>
-  </nav>
+<body data-scene="care">
+
+  <header>
+    <a class="logo" href="index.html">A Life Without a Choice</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="street.html">Explore</a>
+      <a href="choice.html">Choose</a>
+      <a href="cage.html">Cage</a>
+      <a href="care.html">Care</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <p class="kicker">CHAPTER 04 / A WAY FORWARD</p>
+      <h1>Care Is a Choice</h1>
+      <p>I didn't have a choice. But you do.</p>
+    </section>
     
-  <main class="care-page">
+    <div class="artboard">
+      <canvas id="art"></canvas>
       
-    <p class="chapter">THE END</p>
-      
-    <h1>Care Is a Choice</h1>
-      
-    <img class="ending-cat"
-      src="https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F408.svg"
-      alt="A cat">
-      
-    <h2>I didn't have a choice. But you do.</h2>
-      
-    <p>
-      Animals cannot always speak for themselves.
-      But their lives and feelings still matter.
-    </p>
-      
-    <p>
-      Saving one life should never mean
-      exploiting another.
-    </p>
-      
-    <h2>What can you do?</h2>
-      
-    <div class="care-options">
+      <section class="paper-panel care-panel">
+        <p>A SMALL ACT OF CARE</p>
         
-      <button class="care-button"
-        data-message="Learn more about animal welfare and ethical veterinary care.">
-        Learn
-      </button>
+        <h2>My silence was never consent.</h2>
         
-      <button class="care-button"
-        data-message="Support responsible animal rescue organizations.">
-        Help
-      </button>
+        <p>
+          Saving one life should never mean
+          exploiting another.
+        </p>
         
-      <button class="care-button"
-        data-message="Share this story and encourage others to care.">
-        Share
-      </button>
+        <div class="action-buttons">
+          <button class="care-action"
+            data-text="Learn about ethical animal blood donation.">
+            Learn
+          </button>
+          
+          <button class="care-action"
+            data-text="Support responsible animal rescue organizations.">
+            Help
+          </button>
+          
+          <button class="care-action"
+            data-text="Share the story and start a conversation.">
+            Share
+          </button>
+        </div>
+        
+        <p id="care-text">Every life deserves care.</p>
+      </section>
     </div>
-      
-    <div class="story-box">
-      <p id="care-text">
-        Choose one way to make a difference.
+    
+    <section class="note">
+      <p>
+        This fictional story was inspired by reports
+        of suspected forced blood collection from stray cats.
       </p>
-    </div>
       
-    <h2>Learn More</h2>
+      <div>
+        <button class="button" id="share">
+          Copy story link
+        </button>
+        
+        <a class="button" href="index.html">
+          Restart ↺
+        </a>
+      </div>
       
-    <p>
-      <a href="https://www.aspca.org/" target="_blank" rel="noopener">
-        ASPCA — Animal Protection
-      </a>
-    </p>
-      
-    <p>
-      <a href="https://www.rspca.org.uk/" target="_blank" rel="noopener">
-        RSPCA — Animal Welfare
-      </a>
-    </p>
-      
-    <button class="button" id="share-button">
-      Copy Story Link
-    </button>
-      
-    <p id="share-text"></p>
-      
-    <p class="small-text">
-      This fictional story was inspired by news reports
-      about suspected exploitation of stray cats
-      for blood collection.
-    </p>
-      
-    <h3>Image Credits</h3>
-      
-    <p class="small-text">
-      Street photograph: Jimmy Hu / Unsplash.
-      Cat and object icons: OpenMoji (CC BY-SA 4.0).
-    </p>
-      
-    <a class="button" href="index.html">
-      Restart Story ↺
-    </a>
-  </main>
+      <small id="share-text"></small>
+    </section>
     
-  <footer>
-    Every life deserves care.
-  </footer>
+    <section class="resources">
+      <p>
+        Learn more:
+        <a href="https://www.aspca.org/" target="_blank" rel="noopener">ASPCA</a>
+        ·
+        <a href="https://www.rspca.org.uk/" target="_blank" rel="noopener">RSPCA</a>
+      </p>
+    </section>
+  </main>
+  
+  <footer>Every life deserves care</footer>
+  
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+  <script src="art.js"></script>
 </body>
 </html>

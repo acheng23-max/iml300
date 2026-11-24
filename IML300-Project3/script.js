@@ -1,99 +1,89 @@
-$(document).ready(function () {
+$(function () {
 
-  // 1. Street: click on objects
+  // Street
 
-  $(".object").click(function () {
+  let found = [];
 
-    let message = $(this).attr("data-message");
+  $(".hotspot").click(function () {
 
-    $("#street-text").hide();
-    $("#street-text").text(message);
-    $("#street-text").fadeIn(300);
+    let name = $(this).data("name");
 
-  });
+    if (!found.includes(name)) {
+      found.push(name);
+    }
 
+    $(this).addClass("seen");
 
-  // 2. Choice: choose a direction
+    $("#story-text").text($(this).data("text"));
 
-  $(".choice").click(function () {
+    $("#count").text(found.length + " / 4 objects explored");
 
-    let message = $(this).attr("data-message");
-
-    $(".choice").removeClass("selected");
-    $(this).addClass("selected");
-
-    $("#choice-text").text(message);
-
-    $("#choice-next").removeClass("hidden");
-
-  });
-
-
-  // 3. Cage: try to escape
-
-  let clicks = 0;
-
-  $("#escape-button").click(function () {
-
-    clicks = clicks + 1;
-
-    if (clicks === 1) {
-
-      $("#cage-text").text("I want to leave.");
-
-    } else if (clicks === 2) {
-
-      $("#cage-text").text("Why can't I leave?");
-
-    } else if (clicks >= 3) {
-
-      $("#cage-text").text(
-        "I used to choose where to go. Now I cannot."
-      );
-
-      $("#escape-button").text("You have no choice");
-      $("#escape-button").prop("disabled", true);
-
-      $("#cage-next").removeClass("hidden");
-
+    if (found.length >= 2) {
+      $("#street-next").removeClass("hidden");
     }
 
   });
 
 
-  // 4. Ending: choose a care action
+  // Choice
 
-  $(".care-button").click(function () {
+  $(".option").click(function () {
 
-    let message = $(this).attr("data-message");
+    $(".option").removeClass("selected");
+    $(this).addClass("selected");
 
-    $("#care-text").text(message);
+    $("#choice-text").text($(this).data("text"));
+    $("#choice-next").removeClass("hidden");
 
   });
 
 
-  // 5. Copy the website link
+  // Cage
 
-  $("#share-button").click(function () {
+  let attempts = 0;
 
-    let link = new URL("index.html", window.location.href).href;
+  $("#escape").click(function () {
+
+    attempts++;
+
+    if (attempts === 1) {
+      $("#cage-text").text("I want to leave.");
+    }
+
+    if (attempts === 2) {
+      $("#cage-text").text("Why can't I leave?");
+    }
+
+    if (attempts === 3) {
+      $("#cage-text").text("My silence was never consent.");
+      $("#escape").hide();
+      $("#cage-next").removeClass("hidden");
+    }
+
+  });
+
+
+  // Care
+
+  $(".care-action").click(function () {
+    $("#care-text").text($(this).data("text"));
+  });
+
+
+  // Share
+
+  $("#share").click(function () {
+
+    let link = new URL("index.html", location.href).href;
 
     if (navigator.clipboard && window.isSecureContext) {
-
       navigator.clipboard.writeText(link).then(function () {
-
         $("#share-text").text("Link copied!");
-
       }).catch(function () {
-
-        window.prompt("Copy this link:", link);
-
+        prompt("Copy this link:", link);
       });
-
     } else {
-
-      window.prompt("Copy this link:", link);
-
+      prompt("Copy this link:", link);
     }
 
   });
