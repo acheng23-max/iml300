@@ -8,7 +8,6 @@
 </head>
 
 <body data-scene="care">
-
   <header>
     <a class="logo" href="index.html">A Life Without a Choice</a>
     <nav>
@@ -19,8 +18,8 @@
       <a href="care.html">Care</a>
     </nav>
   </header>
-
   <main>
+    
     <section class="page-intro">
       <p class="kicker">CHAPTER 04 / A WAY FORWARD</p>
       <h1>Care Is a Choice</h1>
@@ -28,70 +27,201 @@
     </section>
     
     <div class="artboard">
-      <canvas id="art"></canvas>
       
-      <section class="paper-panel care-panel">
-        <p>A SMALL ACT OF CARE</p>
-        
-        <h2>My silence was never consent.</h2>
-        
+      <canvas id="art"></canvas>
+      <img src="assets/cat.png" class="scene-img care-cat" alt="Cat">
+      <img src="assets/bird.png" class="scene-img care-bird" alt="Bird">
+      <img src="assets/water.png" class="scene-img care-water" alt="Water bowl">
+      <img src="assets/people.png" class="scene-img care-person" alt="Person">
+      
+      <section class="paper-panel care-cover">
+        <p class="kicker">ONE LITTLE LIFE</p>
+        <h2>My life is not a resource.</h2>
         <p>
-          Saving one life should never mean
-          exploiting another.
+          Every animal deserves more than survival.
+          Every animal deserves care.
         </p>
-        
-        <div class="action-buttons">
-          <button class="care-action"
-            data-text="Learn about ethical animal blood donation.">
-            Learn
-          </button>
-          
-          <button class="care-action"
-            data-text="Support responsible animal rescue organizations.">
-            Help
-          </button>
-          
-          <button class="care-action"
-            data-text="Share the story and start a conversation.">
-            Share
-          </button>
-        </div>
-        
-        <p id="care-text">Every life deserves care.</p>
       </section>
     </div>
     
-    <section class="note">
+    <section class="care-section">
+      <p class="kicker">01 / TWO SIDES OF CARE</p>
+      <h2>Every Blood Donation Has Two Lives.</h2>
+      
       <p>
-        This fictional story was inspired by reports
-        of suspected forced blood collection from stray cats.
+        A blood transfusion can save a cat.
+        But there is another cat in the story.
       </p>
       
-      <div>
-        <button class="button" id="share">
-          Copy story link
+      <div class="donation-tabs">
+        <button class="donation-tab active" data-side="patient">
+          The Cat Who Needs Blood
         </button>
         
-        <a class="button" href="index.html">
-          Restart ↺
-        </a>
+        <button class="donation-tab" data-side="donor">
+          The Cat Who Gives Blood
+        </button>
       </div>
       
-      <small id="share-text"></small>
-    </section>
-    
-    <section class="resources">
+      <div class="donation-story">
+        <h3 id="side-title">The Cat Who Needs Blood</h3>
+        
+        <p id="side-text">
+          A seriously ill cat may need a blood transfusion
+          to survive. For this cat, donated blood can mean
+          another chance at life.
+        </p>
+        
+        <p id="side-question">
+          But where does that blood come from?
+        </p>
+      </div>
+      
       <p>
-        Learn more:
-        <a href="https://www.aspca.org/" target="_blank" rel="noopener">ASPCA</a>
-        ·
-        <a href="https://www.rspca.org.uk/" target="_blank" rel="noopener">RSPCA</a>
+        Saving one life should not come at the cost
+        of exploiting another.
       </p>
     </section>
+    
+    <section class="care-section">
+      <p class="kicker">02 / THE CARE WE CAN CREATE</p>
+      <h2>What Could You Do?</h2>
+      
+      <p>
+        You don't have to change everything.
+        Choose a few things you could actually do.
+      </p>
+      
+      <div class="plan-options">
+        <label class="plan-option">
+          <input class="plan-check" type="checkbox"
+            value="Help provide clean water and responsible care for community cats.">
+          <span>
+            <strong>Notice Small Needs</strong>
+            <small>
+              Help provide clean water and responsible
+              care for community cats.
+            </small>
+          </span>
+        </label>
+        
+        <label class="plan-option">
+          <input class="plan-check" type="checkbox"
+            value="Contact a responsible rescue or veterinarian when a cat needs help.">
+          <span>
+            <strong>Connect With Others</strong>
+            <small>
+              Contact a responsible rescue or veterinarian
+              when a cat needs help.
+            </small>
+          </span>
+        </label>
+        
+        <label class="plan-option">
+          <input class="plan-check" type="checkbox"
+            value="Ask about the source of animal blood and donor welfare in veterinary care.">
+          <span>
+            <strong>Ask Better Questions</strong>
+            <small>
+              Ask about the source of animal blood
+              and how donor cats are protected.
+            </small>
+          </span>
+        </label>
+        
+        <label class="plan-option">
+          <input class="plan-check" type="checkbox"
+            value="Share reliable information and speak up about suspected animal exploitation.">
+          <span>
+            <strong>Make the Invisible Visible</strong>
+            <small>
+              Share reliable information and raise concerns
+              about suspected animal exploitation.
+            </small>
+          </span>
+        </label>
+      </div>
+      
+      <p id="plan-count">0 actions selected</p>
+    </section>
+    
+    <section class="care-section final-care">
+      <p class="kicker">03 / YOUR OWN ACT OF CARE</p>
+      <h2>Leave Something Behind</h2>
+      
+      <p>
+        What is one small thing you could do
+        in your own community?
+      </p>
+      
+      <label for="my-action">Write your own idea:</label>
+      
+      <textarea id="my-action" rows="3" maxlength="150"
+        placeholder="One thing I could do is..."></textarea>
+      
+      <button class="button" id="make-plan">
+        Create My Care Plan →
+      </button>
+      
+      <p id="plan-status" aria-live="polite"></p>
+      
+      <div id="plan-card" class="hidden">
+        <p class="kicker">A LIFE WITHOUT A CHOICE</p>
+        <h2>My Care Plan</h2>
+        <p id="plan-output"></p>
+        
+        <p class="plan-ending">
+          Care should protect every life involved.
+        </p>
+        
+        <button class="button" id="copy-plan">
+          Copy My Plan
+        </button>
+        
+        <button class="button" id="share">
+          Copy Story Link
+        </button>
+        
+        <p id="share-text"></p>
+      </div>
+      
+      <p class="privacy-note">
+        Your answers stay in this browser page.
+        Nothing is submitted to a database.
+      </p>
+    </section>
+    
+    <details class="care-sources">
+      <summary>About this project & sources</summary>
+      
+      <p>
+        This fictional story was inspired by reports
+        of suspected forced blood collection from cats
+        in Guangzhou in October 2025.
+      </p>
+      
+      <p>
+        The project does not suggest that all
+        veterinary blood donation is harmful.
+      </p>
+      
+      <p>
+        Sources:
+        <a href="https://www.thepaper.cn/newsDetail_forward_31849947"
+          target="_blank" rel="noopener">The Paper, 2025</a>
+        ·
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10741281/"
+          target="_blank" rel="noopener">ISFM Guidelines</a>
+        ·
+        <a href="https://gethelp.alleycat.org/"
+          target="_blank" rel="noopener">Alley Cat Allies</a>
+      </p>
+    </details>
+    
+    <a class="button" href="index.html">Restart Story ↺</a>
   </main>
   
-  <footer>Every life deserves care</footer>
-  
+  <footer>Every life deserves care. ♡</footer>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="script.js"></script>
   <script src="art.js"></script>

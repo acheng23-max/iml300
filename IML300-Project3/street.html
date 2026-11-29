@@ -8,7 +8,6 @@
 </head>
 
 <body data-scene="street">
-
   <header>
     <a class="logo" href="index.html">A Life Without a Choice</a>
     <nav>
@@ -19,58 +18,166 @@
       <a href="care.html">Care</a>
     </nav>
   </header>
-
   <main>
+    
     <section class="page-intro">
       <p class="kicker">CHAPTER 01 / MY LITTLE WORLD</p>
       <h1>The Street</h1>
-      <p>Click on the objects. Every object has a story.</p>
+      <p>
+        This is where I live.
+        Would you like to know my world?
+      </p>
     </section>
     
-    <div class="artboard">
-      <canvas id="art"></canvas>
-      
-      <button class="hotspot box-spot"
-        data-name="box"
-        data-text="This box is my home. It is small, but it is mine.">
-        My box ↗
-      </button>
-      
-      <button class="hotspot bowl-spot"
-        data-name="bowl"
-        data-text="Someone left water for me. Small kindness matters.">
-        Water ↗
-      </button>
-      
-      <button class="hotspot bird-spot"
-        data-name="bird"
-        data-text="The bird can fly anywhere. I wish I could do that.">
-        Bird ↗
-      </button>
-      
-      <button class="hotspot person-spot"
-        data-name="person"
-        data-text="Someone is coming closer. Can I trust them?">
-        Person ↗
-      </button>
-    </div>
-    
+<div class="artboard">
+  <canvas id="art"></canvas>
+  <img src="assets/box.png" class="scene-img img-box" alt="box">
+  <img src="assets/water.png" class="scene-img img-water" alt="water bowl">
+  <img src="assets/bird.png" class="scene-img img-bird" alt="bird">
+  <img src="assets/cat.png" class="scene-img img-cat" alt="cat">
+  <img src="assets/people.png" class="scene-img img-person" alt="person">
+  
+  <button class="hotspot box-spot" data-id="box">My Box ↗</button>
+  <button class="hotspot bowl-spot" data-id="water">Water ↗</button>
+  <button class="hotspot bird-spot" data-id="bird">Bird ↗</button>
+  <button class="hotspot person-spot" data-id="person">Person ↗</button>
+</div>
     <section class="note">
       <div>
         <p id="story-text">
-          I know every corner of this street.
+          There are little stories everywhere.
         </p>
-        <small id="count">0 / 4 objects explored</small>
+        <small id="count">0 / 4 memories discovered</small>
       </div>
       
-      <a class="button hidden" id="street-next" href="choice.html">
+      <a class="button hidden" id="street-next"
+         href="choice.html">
         Keep walking →
       </a>
     </section>
+    
+    <section id="little-thought" class="little-thought hidden">
+      <p class="kicker">A SMALL THOUGHT</p>
+      <h2>What makes a place feel like home?</h2>
+      <p>
+        I know this street.
+        But I don't know what tomorrow will bring.
+      </p>
+    </section>
+    
+    <dialog id="street-dialog" class="journal-dialog">
+      
+      <button id="close-dialog" class="close-dialog"
+        aria-label="Close diary">
+        ✕
+      </button>
+      
+      <p class="kicker">A PAGE FROM MY STREET</p>
+      
+      <div id="card-box" class="diary-page hidden">
+        
+        <h2>My Little Shelter</h2>
+        
+        <p class="cat-thought">
+          "When it rains, I sleep here.
+          It isn't much, but I know this place."
+        </p>
+        
+        <p>
+          If this little box was your home,
+          what would you call it?
+        </p>
+        
+        <label for="box-name">Give my home a name:</label>
+        
+        <input id="box-name" type="text"
+          maxlength="30" placeholder="A little home...">
+        
+        <button class="button" id="box-save">
+          Give it a name
+        </button>
+        
+        <p id="box-answer" class="reply"></p>
+      </div>
+      
+      <div id="card-water" class="diary-page hidden">
+        <h2>A Little Water</h2>
+        
+        <p class="cat-thought">
+          "Sometimes this bowl is empty.
+          Sometimes someone remembers me."
+        </p>
+        
+        <p>Would you fill my water bowl?</p>
+        
+        <div class="water-cup">
+          <div id="water-level"></div>
+        </div>
+        
+        <button class="button" id="water-add">
+          Add some water +
+        </button>
+        
+        <p id="water-answer" class="reply">
+          The bowl is empty.
+        </p>
+      </div>
+      
+      <div id="card-bird" class="diary-page hidden">
+        <h2>Somewhere Far Away</h2>
+        
+        <p class="cat-thought">
+          "Every morning, I watch the birds.
+          They always seem to know where to go."
+        </p>
+        
+        <p>
+          If you could go anywhere,
+          where would you go?
+        </p>
+        
+        <label for="bird-place">Your dream destination:</label>
+        <input id="bird-place" type="text"
+          maxlength="40" placeholder="Somewhere...">
+        <button class="button" id="bird-save">
+          Tell the cat →
+        </button>
+        
+        <p id="bird-answer" class="reply"></p>
+      </div>
+      
+      <div id="card-person" class="diary-page hidden">
+        <h2>A Stranger</h2>
+        
+        <p class="cat-thought">
+          "Someone is coming.
+          I don't know what they want."
+        </p>
+        
+        <p>
+          You see a cat sitting alone.
+          What would you do?
+        </p>
+        
+        <button class="person-choice"
+          data-reply="You sit nearby and wait. I watch you for a while. Maybe you are not so scary.">
+          Sit quietly nearby
+        </button>
+        
+        <button class="person-choice"
+          data-reply="You leave some water and walk away. After a while, I come closer.">
+          Leave water and give me space
+        </button>
+        
+        <p id="person-answer" class="reply"></p>
+      </div>
+      <p class="diary-footer">
+        one little life, one little street
+      </p>
+    </dialog>
   </main>
   
-  <footer>Every object has a story.</footer>
-  
+  <footer>Every little life has a story.</footer>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="script.js"></script>
   <script src="art.js"></script>

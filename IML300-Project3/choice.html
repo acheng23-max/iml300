@@ -8,7 +8,6 @@
 </head>
 
 <body data-scene="choice">
-
   <header>
     <a class="logo" href="index.html">A Life Without a Choice</a>
     <nav>
@@ -19,47 +18,72 @@
       <a href="care.html">Care</a>
     </nav>
   </header>
-  
   <main>
+    
     <section class="page-intro">
-      <p class="kicker">CHAPTER 02 / THE CROSSROADS</p>
-      <h1>A Small Choice</h1>
-      <p>As the sun goes down, where should I go?</p>
+      <p class="kicker">CHAPTER 02 / A SMALL CHOICE</p>
+      <h1>Where Should I Go?</h1>
+      <p>The sun is going down. I need somewhere safe.</p>
     </section>
     
-    <div class="artboard">
-      <canvas id="art"></canvas>
+    <div class="path-options">
+      
+      <button class="path-button" data-path="food">
+        Follow the Food
+      </button>
+      
+      <button class="path-button" data-path="rest">
+        Find a Quiet Place
+      </button>
     </div>
     
-    <section class="choice-layout">
+    <div class="artboard reveal-scene">
       
-      <button class="option"
-        data-text="I follow the smell of food. I hope today is a good day.">
-        <span class="big">01</span>
-        <h2>Follow the food</h2>
-        <p>I am hungry.</p>
-      </button>
-     
-      <button class="option"
-        data-text="I find somewhere quiet. I hope I can rest safely.">
-        <span class="big">02</span>
-        <h2>Find a quiet place</h2>
-        <p>I am tired.</p>
-      </button>
+      <canvas id="art"></canvas>
+<img src="assets/box.png" class="scene-img img-box" alt="Box">
+<img src="assets/water.png" class="scene-img img-water" alt="Water bowl">
+<img src="assets/bird.png" class="scene-img img-bird" alt="Bird">
+<img src="assets/cat.png" class="scene-img img-cat" alt="Cat">
+<img src="assets/people.png" class="scene-img img-person" alt="Person">
+      <div id="future-layer">
+        <p id="hidden-message"></p>
+      </div>
+    </div>
+    
+    <section id="reveal-controls" class="hidden">
       
-    </section>
-
-    <section class="note">
-      <p id="choice-text">Choose one of the paths above.</p>
+      <p class="kicker">SOMETHING DOESN'T FEEL RIGHT...</p>
       
-      <a class="button hidden" id="choice-next" href="cage.html">
-        Continue →
+      <p id="reveal-text">
+        Everything seems normal.
+      </p>
+      
+      <label for="reveal-slider">
+        Drag to see what happens →
+      </label>
+      
+      <input
+        type="range"
+        id="reveal-slider"
+        min="0"
+        max="100"
+        value="0"
+      >
+      
+      <div class="slider-labels">
+        <span>What I see</span>
+        <span>What I didn't see</span>
+      </div>
+      
+      <a class="button hidden"
+         id="choice-next"
+         href="cage.html">
+        Continue the Story →
       </a>
     </section>
   </main>
   
-  <footer>Every small choice matters.</footer>
-  
+  <footer>A choice is not always freedom.</footer>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="script.js"></script>
   <script src="art.js"></script>

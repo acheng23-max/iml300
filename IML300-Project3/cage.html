@@ -8,7 +8,6 @@
 </head>
 
 <body class="dark" data-scene="cage">
-
   <header>
     <a class="logo" href="index.html">A Life Without a Choice</a>
     <nav>
@@ -19,35 +18,200 @@
       <a href="care.html">Care</a>
     </nav>
   </header>
-
   <main>
     <section class="page-intro">
       <p class="kicker">CHAPTER 03 / NO WAY OUT</p>
       <h1>The Cage</h1>
-      <p>Everything happened so quickly. This place is not mine.</p>
+      <p>It's cold here. I don't know where I am.</p>
     </section>
-
-    <div class="artboard">
+    
+    <div class="artboard cage-art" id="cage-art">
+      
       <canvas id="art"></canvas>
-      <span class="cage-overlay">why can't I go?...</span>
+      
+      <img
+        src="assets/cat.png"
+        class="scene-img cage-cat"
+        alt="Cat in cage"
+      >
+      
+      <div class="cage-bars"></div>
+      
+      <button
+        id="blood-bag"
+        class="blood-bag"
+        aria-label="Look closer at the blood bag"
+        disabled
+      >
+        
+        <svg viewBox="0 0 240 420"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          
+          <defs>
+            
+            <linearGradient id="bag-plastic" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff1ef" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#a58ba8" stop-opacity="0.65"/>
+            </linearGradient>
+            
+            <linearGradient id="bag-red" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#bb647b"/>
+              <stop offset="100%" stop-color="#571e3a"/>
+            </linearGradient>
+            
+            <path id="bag-shape" d="
+              M70 100
+              C58 103 52 116 52 133
+              L55 310
+              C56 336 76 354 99 357
+              L145 357
+              C170 353 184 335 185 309
+              L188 134
+              C188 115 178 103 165 100
+              Z
+            "/>
+            
+            <clipPath id="bag-clip">
+              <use href="#bag-shape"/>
+            </clipPath> 
+          </defs>
+          
+          <path
+            d="M118 9 C111 20 111 34 122 39 C137 45 145 32 136 24"
+            fill="none"
+            stroke="#d8cede"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          
+          <path
+            d="M120 40 Q116 55 120 75"
+            fill="none"
+            stroke="#bbb1c4"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          
+          <path
+            d="M100 99 L101 80 Q121 70 143 80 L144 100"
+            fill="#d7c4d0"
+            stroke="#82758e"
+            stroke-width="3"
+          />
+          
+          <use
+            href="#bag-shape"
+            fill="url(#bag-plastic)"
+            stroke="#c7b2c8"
+            stroke-width="4"
+          />
+          
+          <g clip-path="url(#bag-clip)">
+            
+            <path
+              d="M45 199 C85 187 120 210 154 198
+                 Q176 191 197 199 L198 370 L45 370 Z"
+              fill="url(#bag-red)"
+            />
+            
+            <path
+              d="M61 209 Q102 195 145 206 Q168 209 183 200"
+              fill="none"
+              stroke="#d68a9c"
+              stroke-width="3"
+              opacity="0.65"
+            />
+            
+            <path
+              d="M75 139 C69 190 75 266 81 315"
+              fill="none"
+              stroke="#fff9f3"
+              stroke-width="6"
+              opacity="0.32"
+              stroke-linecap="round"
+            />
+          </g>
+          <g class="bag-label">
+            
+            <path
+              d="M78 137 Q119 134 162 138
+                 L161 192 Q120 197 79 192 Z"
+              fill="#f2e7df"
+              stroke="#b9a6af"
+              stroke-width="2"
+            />
+            
+            <text
+              x="120" y="157"
+              fill="#554052"
+              font-size="13"
+              text-anchor="middle"
+              font-family="monospace">
+              FELINE BLOOD
+            </text>
+            
+            <text
+              x="120" y="177"
+              fill="#8b5166"
+              font-size="10"
+              text-anchor="middle"
+              font-family="monospace">
+              SOURCE: UNKNOWN
+            </text>
+          </g>
+          
+          <path
+            d="M114 357 Q111 370 119 382 C136 403 158 398 169 416"
+            fill="none"
+            stroke="#a68ba5"
+            stroke-width="9"
+            stroke-linecap="round"
+          />
+          
+          <path
+            d="M114 357 Q111 370 119 382 C136 403 158 398 169 416"
+            fill="none"
+            stroke="#7d354f"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+        </svg>
+        
+        <span class="bag-click-label">look closer ↗</span>
+        
+      </button>
+      
+      <div id="cage-whisper" class="cage-whisper hidden">
+        <p>I thought someone had come to save me.</p>
+        <p>But they wanted something from me.</p>
+        <p class="whisper-last">My blood.</p>
+        <p class="whisper-end">I never had a choice.</p>
+      </div>
     </div>
     
     <section class="note">
-      <p id="cage-text">I don't know this place.</p>
+      <div>
+        <p id="cage-text">The door is locked.</p>
+        <small id="bag-prompt"></small>
+      </div>
       
       <div>
         <button class="button" id="escape">
-          Try to escape →
+          Try to Escape →
         </button>
         
         <a class="button hidden" id="cage-next" href="care.html">
-          Continue →
+          What Happens Next? →
         </a>
       </div>
     </section>
     
-    <p class="escape-msg">
-      You can always leave the story through the menu.
+    <p id="cage-context" class="cage-context hidden">
+      This fictional scene is inspired by reports of suspected
+      forced blood collection from cats for profit.
+      Blood transfusions can save lives, but donor animals
+      deserve protection too.
     </p>
   </main>
   
