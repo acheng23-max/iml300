@@ -912,3 +912,298 @@ footer {
   #plan-card {
     padding: 20px;
   }
+  
+  /* HOPE PAGE */
+
+body[data-scene="hope"] {
+  background: #F3E7E6;
+}
+
+.hope-main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 25px 70px;
+}
+
+.hope-intro {
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.hope-intro p {
+  max-width: 600px;
+  margin: 15px auto;
+  line-height: 1.8;
+}
+
+.hope-cats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.hope-cat-card {
+  background: #FFF2E8;
+  border: 1px solid #D3B7AC;
+  padding: 30px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.hope-cat-card.donor {
+  background: #E5EBE3;
+  border-color: #ABBDB1;
+}
+
+.hope-cat-card img {
+  display: block;
+  width: 150px;
+  height: 160px;
+  object-fit: contain;
+  margin: 15px auto;
+}
+
+.hope-cat-card p {
+  line-height: 1.7;
+}
+
+
+body[data-scene="hope"] [hidden] {
+  display: none !important;
+}
+.hope-cat-card {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.hope-cat-card:hover {
+  transform: translateY(-5px);
+}
+.hope-cat-card:focus-visible,
+.hope-option:focus-visible {
+  outline: 3px solid #7D9A88;
+  outline-offset: 3px;
+}
+.hope-cat-card small {
+  color: #777;
+}
+#hope-thought {
+  text-align: center;
+  margin: 22px auto;
+  padding: 18px;
+  background: #E9DFDC;
+  border-radius: 10px;
+  font-style: italic;
+  line-height: 1.7;
+}
+.hope-game {
+  margin-top: 30px;
+  padding: 30px;
+  background: #FFF8F1;
+  border: 1px solid #D8C6BC;
+  border-radius: 12px;
+  text-align: center;
+}
+.hope-progress {
+  max-width: 550px;
+  margin: 15px auto 30px;
+}
+.hope-track {
+  height: 9px;
+  margin-top: 10px;
+  background: #E2D8D2;
+  border-radius: 20px;
+  overflow: hidden;
+}
+#hope-fill {
+  width: 0%;
+  height: 100%;
+  background: #9BB8A4;
+  transition: width 0.4s ease;
+}
+.hope-game h2 {
+  margin-bottom: 25px;
+}
+.hope-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  max-width: 750px;
+  margin: auto;
+}
+.hope-option {
+  min-height: 85px;
+  padding: 18px;
+  border: 1px solid #C8B5AC;
+  border-radius: 10px;
+  background: #F0E3DB;
+  color: #35304B;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.hope-option:hover:not(:disabled) {
+  background: #DDD9CF;
+}
+.hope-option.correct {
+  background: #D2E5D5;
+  border-color: #8CAE96;
+}
+.hope-option.try-again {
+  background: #EEDBD9;
+}
+.hope-option:disabled {
+  cursor: default;
+}
+#hope-feedback {
+  min-height: 55px;
+  max-width: 650px;
+  margin: 20px auto;
+  line-height: 1.7;
+}
+.hope-finale-cats {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+.hope-finale-cats img {
+  width: 140px;
+  height: 150px;
+  object-fit: contain;
+  animation: happy-cat 2s ease-in-out infinite;
+}
+.hope-finale-cats > div:nth-child(2) img {
+  animation-delay: 0.5s;
+}
+.hope-finale-cats p {
+  font-weight: bold;
+}
+.hope-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+.hope-reset {
+  padding: 12px 20px;
+  border: 1px solid #B9ADA8;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.hope-reset:hover {
+  background: #E8DFD9;
+}
+@media (max-width: 700px) {
+  .hope-choices {
+    grid-template-columns: 1fr;
+  }
+  .hope-game {
+    padding: 20px 15px;
+  }
+  .hope-finale-cats {
+    gap: 15px;
+  }
+  .hope-finale-cats img {
+    width: 105px;
+    height: 120px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hope-finale-cats img {
+    animation: none;
+  }
+  #hope-fill {
+    transition: none;
+  }
+}
+.hope-ending {
+  margin-top: 30px;
+  padding: 35px 15px;
+  text-align: center;
+  background: #E7EFE6;
+  border-radius: 12px;
+}
+.hope-ending img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  animation: happy-cat 2s ease-in-out infinite;
+}
+
+@keyframes happy-cat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.hope-note {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.6;
+}
+.hope-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-top: 35px;
+  text-align: center;
+}
+
+
+.resource-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 20px;
+}
+.resource-link {
+  display: block;
+  padding: 20px;
+  background: #FFF8F2;
+  border: 1px solid #D6C2B9;
+  border-radius: 10px;
+  color: #35304B;
+  text-decoration: none;
+}
+.resource-link:hover {
+  background: #E5EBE3;
+}
+.resource-link strong {
+  display: block;
+  margin-bottom: 8px;
+}
+.resource-link span {
+  display: block;
+  line-height: 1.6;
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  .hope-cats,
+  .hope-steps,
+  .resource-list {
+    grid-template-columns: 1fr;
+  }
+  .hope-main {
+    padding: 20px 15px 50px;
+  }
+  .hope-cat-card,
+  .hope-reveal {
+    padding: 20px;
+  }
+  .hope-reveal summary {
+    font-size: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hope-ending img {
+    animation: none;
+  }
+}

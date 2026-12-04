@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hope — A Life Without a Choice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+    
+<body data-scene="hope">
+    
+  <header>
+    <a class="logo" href="index.html">A Life Without a Choice</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="street.html">Explore</a>
+      <a href="choice.html">Choose</a>
+      <a href="cage.html">Cage</a>
+      <a href="care.html">Care</a>
+    </nav>
+  </header>
+    
+  <main class="hope-main">
+    
+    <section class="page-intro">
+      <p class="kicker">SIDE STORY / A DIFFERENT ENDING</p>
+      <h1>Two Lives, One Hope</h1>
+      <p>Can we save one life without harming another?</p>
+    </section>
+      
+    <section class="hope-cats">
+        
+      <button type="button" class="hope-cat-card"
+        data-thought="I am sick. I want to get better.">
+        <p class="kicker">THE CAT WHO NEEDS BLOOD</p>
+        <img src="assets/cat.png" alt="Cat needing treatment">
+        <h2>I Need Help.</h2>
+        <p id="patient-state">Waiting for treatment</p>
+        <small>Click to hear my thoughts</small>
+      </button>
+        
+      <button type="button" class="hope-cat-card donor"
+        data-thought="I can help another cat, but my safety matters too.">
+        <p class="kicker">THE CAT WHO GIVES BLOOD</p>
+        <img src="assets/cat.png" alt="Potential donor cat">
+        <h2>I Matter Too.</h2>
+        <p id="donor-state">Needs protection</p>
+        <small>Click to hear my thoughts</small>
+      </button>
+    </section>
+      
+    <p id="hope-thought" aria-live="polite">
+      Click either cat to hear its story.
+    </p>
+      
+    <section id="hope-game" class="hope-game">
+      <p class="kicker">LET'S CREATE A DIFFERENT ENDING</p>
+      <div class="hope-progress">
+        <span id="hope-step">STEP 1 / 3</span>
+        <div class="hope-track" id="hope-progressbar"
+          role="progressbar" aria-label="Story progress"
+          aria-valuemin="0" aria-valuemax="100"
+          aria-valuenow="0">
+          <div id="hope-fill"></div>
+        </div>
+      </div>
+        
+      <h2 id="hope-question"></h2>
+      <div id="hope-choices" class="hope-choices"></div>
+        
+      <p id="hope-feedback" aria-live="polite"></p>
+      <button type="button" id="hope-next"
+        class="button" hidden>
+        Continue →
+      </button>
+    </section>
+      
+    <section id="hope-ending" class="hope-ending" hidden>
+      <p class="kicker">A DIFFERENT ENDING</p>
+      <h2>Happy Cat, Happy Life.</h2>
+        
+      <div class="hope-finale-cats">
+        <div>
+          <img src="assets/cat.png" alt="Recovering cat">
+          <p>I'm getting better!</p>
+        </div>
+        <div>
+          <img src="assets/cat.png" alt="Safe donor cat">
+          <p>I'm safe too!</p>
+        </div>
+      </div>
+        
+      <p>
+        In this possible ending, one cat begins
+        to recover, and the other receives
+        proper care and protection.
+      </p>
+        
+      <h3>Both Lives Matter.</h3>
+        
+      <p class="hope-note">
+        This is a fictional positive outcome.
+        Medical procedures still carry risks
+        and require professional veterinary care.
+      </p>
+        
+      <div class="hope-actions">
+        <a class="button" href="care.html#resources">
+          Find Ways to Help →
+        </a>
+          
+        <button type="button" id="hope-restart"
+          class="hope-reset">
+          Try Again
+        </button>
+      </div>
+    </section>
+      
+    <section class="hope-bottom">
+      <p>
+        Care should protect every life involved.
+      </p>
+      <a href="care.html">← Back to Care</a>
+    </section>
+  </main>
+  <footer>Every life deserves care.</footer>
+    
+  <script>
+    const stages = [
+      {
+        question: "Where should the blood come from?",
+        options: [
+          {
+            label: "An unknown source",
+            good: false,
+            message: "We cannot protect a donor when we don't know where the blood comes from."
+          },
+          {
+            label: "A healthy, screened donor under veterinary care",
+            good: true,
+            message: "A veterinarian checks the donor's health and suitability, with informed guardian consent."
+          }
+        ]
+      },
+      {
+        question: "What should happen before the transfusion?",
+        options: [
+          {
+            label: "Start without checking compatibility",
+            good: false,
+            message: "Incompatible blood can cause serious reactions. Testing matters."
+          },
+          {
+            label: "Check blood types and compatibility",
+            good: true,
+            message: "The veterinary team checks compatibility to reduce risks."
+          }
+        ]
+      },
+      {
+        question: "Who needs care afterward?",
+        options: [
+          {
+            label: "Only the sick cat",
+            good: false,
+            message: "The donor's health matters too. Both cats need appropriate care."
+          },
+          {
+            label: "Both the patient and the donor",
+            good: true,
+            message: "Both cats receive monitoring and care. Every life matters."
+          }
+        ]
+      }
+    ];
+      
+    let step = 0;
+    
+    const game = document.querySelector("#hope-game");
+    const ending = document.querySelector("#hope-ending");
+    const question = document.querySelector("#hope-question");
+    const choices = document.querySelector("#hope-choices");
+    const feedback = document.querySelector("#hope-feedback");
+    const next = document.querySelector("#hope-next");
+    const fill = document.querySelector("#hope-fill");
+    const progressbar = document.querySelector("#hope-progressbar");
+    
+    document.querySelectorAll(".hope-cat-card").forEach(cat => {
+      cat.addEventListener("click", () => {
+        document.querySelector("#hope-thought").textContent =
+          cat.dataset.thought;
+      });
+    });
+    
+    function showStep() {
+      const current = stages[step];
+      document.querySelector("#hope-step").textContent =
+        `STEP ${step + 1} / 3`;
+      question.textContent = current.question;
+      choices.innerHTML = "";
+      feedback.textContent = "";
+      next.hidden = true;
+     
+      current.options.forEach(option => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "hope-option";
+        button.textContent = option.label;
+        
+        button.addEventListener("click", () => {
+          feedback.textContent = option.message;
+          if (option.good) {
+            button.classList.add("correct");
+            choices.querySelectorAll("button").forEach(b => {
+              b.disabled = true;
+            });
+              
+            const progress = (step + 1) / stages.length * 100;
+            fill.style.width = progress + "%";
+            progressbar.setAttribute("aria-valuenow",
+              Math.round(progress));
+              
+            next.hidden = false;
+            next.textContent = step === 2
+              ? "See the Happy Ending →"
+              : "Continue →";
+          } else {
+            button.classList.add("try-again");
+          }
+        });
+        choices.appendChild(button);
+      });
+    }
+      
+    next.addEventListener("click", () => {
+      step++;
+      if (step < stages.length) {
+        showStep();
+      } else {
+        game.hidden = true;
+        ending.hidden = false;
+          
+        document.querySelector("#patient-state").textContent =
+          "Receiving care";
+        document.querySelector("#donor-state").textContent =
+          "Safe and cared for";
+        ending.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+    });
+      
+    document.querySelector("#hope-restart")
+      .addEventListener("click", () => {
+        step = 0;
+        game.hidden = false;
+        ending.hidden = true;
+        fill.style.width = "0%";
+        progressbar.setAttribute("aria-valuenow", "0");
+         
+        document.querySelector("#patient-state").textContent =
+          "Waiting for treatment";
+        document.querySelector("#donor-state").textContent =
+          "Needs protection";
+        showStep();
+        game.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      });
+    showStep();
+  </script>
+</body>
+</html>
