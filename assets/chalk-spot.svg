@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="240" height="200"
+     viewBox="0 0 240 200">
+  <defs>
+    <filter id="chalk" x="-15%" y="-15%"
+            width="130%" height="130%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.8"
+        numOctaves="3"
+        seed="8"
+        result="noise"/>
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="7"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="rough"/>
+      <feColorMatrix
+        in="noise"
+        type="matrix"
+        values="0 0 0 0 1
+                0 0 0 0 1
+                0 0 0 0 1
+                2 0 0 0 -0.35"
+        result="grain"/>
+      <feComposite
+        in="rough"
+        in2="grain"
+        operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#chalk)">
+    <path
+      d="M48 66
+         Q63 39 104 48
+         Q136 25 163 51
+         Q200 72 186 108
+         Q197 139 156 153
+         Q124 177 90 151
+         Q48 159 38 122
+         Q25 91 48 66Z"
+      fill="#bb658c"
+    />
+    <g fill="none"
+       stroke="#512e3d"
+       stroke-linecap="round"
+       stroke-width="17">
+      <path d="M34 90 Q24 55 61 35 Q88 22 111 35"/>
+      <path d="M135 28 Q179 22 203 62 Q211 77 204 92"/>
+      <path d="M211 118 Q210 153 177 170 Q155 185 132 174"/>
+      <path d="M107 177 Q62 190 34 153 Q22 137 27 119"/>
+    </g>
+  </g>
+</svg>
